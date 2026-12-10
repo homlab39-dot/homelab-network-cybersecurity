@@ -1,0 +1,11 @@
+flowchart TB
+    internet((Internet)) --- box["Box Internet — réseau domestique (à relever)"]
+    box --- pcfixe["PC fixe — Windows 11"]
+    box -.- sw["Switch (à confirmer)"]
+    sw -.- hp["HP EliteDesk — Proxmox (prévu)"]
+    sw -.- pt["PC portable"]
+    pcfixe --- vnet["Réseau interne de l'hyperviseur<br/>(isolé, prévu)"]
+    vnet -.- vms["VM de laboratoire"]
+
+    classDef futur fill:#f8f9fa,stroke:#6c757d,stroke-dasharray: 5 5,color:#000
+    class sw,hp,vnet,vms futur

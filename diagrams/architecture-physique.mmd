@@ -1,0 +1,23 @@
+flowchart TB
+    internet((Internet))
+    box["Box Internet<br/>(existant)"]
+    prise["Prise RJ45 murale<br/>(existant, destination à vérifier)"]
+    switch["Switch<br/>(à confirmer)"]
+    pcfixe["PC fixe Windows 11<br/>(existant)"]
+    hp["HP EliteDesk 800 G1 Mini<br/>(existant, non testé)"]
+    portable["PC portable<br/>(existant)"]
+    pchp["PC HP Debian 13<br/>(existant)"]
+
+    internet --- box
+    box -.- prise
+    prise --- pcfixe
+    prise -.-> switch
+    switch -.- pcfixe
+    switch -.- hp
+    switch -.- portable
+    portable -. Wi-Fi .- box
+
+    classDef existe fill:#d4edda,stroke:#28a745,color:#000
+    classDef verif fill:#fff3cd,stroke:#ffc107,color:#000
+    class box,prise,pcfixe,portable,pchp existe
+    class switch,hp verif

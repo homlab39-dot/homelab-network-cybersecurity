@@ -1,0 +1,23 @@
+flowchart LR
+    internet((Internet)) --- box["Box Internet<br/>réseau domestique"]
+    box --- admin["PC portable<br/>administration"]
+    box --- pcfixe["PC fixe Windows 11<br/>hyperviseur de bureau"]
+    box -.- proxmox["HP EliteDesk<br/>Proxmox VE (prévu)"]
+
+    subgraph LAB["Lab isolé (réseau interne, prévu)"]
+        kali["VM Kali Linux"]
+        vuln["VM machines vulnérables"]
+    end
+    pcfixe -.- LAB
+
+    subgraph SRV["VM permanentes (prévues)"]
+        deb["Debian Server"]
+        docker["Docker"]
+        sup["Supervision"]
+    end
+    proxmox -.- SRV
+
+    admin -. SSH / HTTPS .-> proxmox
+
+    classDef futur fill:#f8f9fa,stroke:#6c757d,stroke-dasharray: 5 5,color:#000
+    class proxmox,kali,vuln,deb,docker,sup futur

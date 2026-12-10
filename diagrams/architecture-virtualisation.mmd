@@ -1,0 +1,20 @@
+flowchart TB
+    subgraph HP["HP EliteDesk — Proxmox VE (prévu, sous réserve de test)"]
+        direction TB
+        pve["Proxmox VE"]
+        vm1["VM Debian Server"]
+        vm2["VM Ubuntu Server"]
+        vm3["VM Windows Server (AD)"]
+        vm4["VM Supervision"]
+        vm5["VM pare-feu (OPNsense / pfSense)"]
+        pve --- vm1 & vm2 & vm3 & vm4 & vm5
+    end
+    subgraph PC["PC fixe — Windows 11 (existant)"]
+        direction TB
+        hv["Hyperviseur de bureau<br/>(VirtualBox / VMware / Hyper-V à choisir)"]
+        lab1["VM Kali Linux (prévue)"]
+        lab2["VM machines vulnérables (prévues)"]
+        hv --- lab1 & lab2
+    end
+    classDef futur fill:#f8f9fa,stroke:#6c757d,stroke-dasharray: 5 5,color:#000
+    class pve,vm1,vm2,vm3,vm4,vm5,lab1,lab2 futur

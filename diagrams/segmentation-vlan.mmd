@@ -1,0 +1,11 @@
+flowchart TB
+    %% Schéma CIBLE — aucun élément n'est déployé à ce jour
+    box["Box Internet"] --- fw["Pare-feu virtuel (prévu)"]
+    fw --- sw["Switch manageable (prévu)<br/>trunk 802.1Q"]
+    sw --- v10["VLAN 10 — MANAGEMENT<br/>10.10.10.0/24"]
+    sw --- v20["VLAN 20 — SERVEURS<br/>10.10.20.0/24"]
+    sw --- v30["VLAN 30 — LAB-OFFENSIF<br/>10.10.30.0/24"]
+    sw --- v40["VLAN 40 — CLIENTS<br/>10.10.40.0/24"]
+
+    classDef futur fill:#f8f9fa,stroke:#6c757d,stroke-dasharray: 5 5,color:#000
+    class fw,sw,v10,v20,v30,v40 futur

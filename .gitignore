@@ -1,0 +1,20 @@
+# Secrets et données sensibles
+*.key
+*.pem
+*.ovpn
+*.kdbx
+.env
+secrets/
+passwords*
+
+# Captures et exports bruts non anonymisés
+*.pcap
+*.pcapng
+raw/
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
